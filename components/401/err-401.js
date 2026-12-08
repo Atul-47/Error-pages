@@ -1,8 +1,16 @@
-class Err401 extends HTMLElement {
-  connectedCallback() {
-    const homeHref = this.getAttribute('home-href') || '/';
-    const loginHref = this.getAttribute('login-href') || '/login';
-    const shadow = this.attachShadow({ mode: 'open' });
+import { BaseError } from '../base-error.js';
+
+class Err401 extends BaseError {
+  render() {
+    const { title, message, accent, homeHref, ctaText } = this.getProps({
+      title: 'Authentication Required.',
+      message: 'Your session token is missing or has expired. Please sign in to verify your credentials.',
+      accent: '#38bdf8',
+      ctaText: 'Sign In'
+    });
+    
+    const shadow = this.shadowRoot || this.attachShadow({ mode: 'open' });
+    const loginHref = this.getAttribute('login-href') || '/';
 
     shadow.innerHTML = `
       <style>
@@ -79,14 +87,15 @@ class Err401 extends HTMLElement {
           </svg>
         </div>
         <div class="code">ERROR 401 // UNAUTHORIZED</div>
-        <h1>Authentication Required</h1>
-        <p>Your session token is missing or has expired. Please sign in to verify your credentials.</p>
+        <h1>${title}</h1>
+        <p>${message}</p>
         <div class="actions">
-          <a href="${loginHref}" class="btn-auth">Sign In</a>
+          <a href="${loginHref}" class="btn-auth">${ctaText}</a>
           <a href="${homeHref}" class="btn-home">Home</a>
         </div>
       </div>
     `;
+    this.bindNavigation(shadow);
   }
 }
 customElements.define('err-401', Err401);

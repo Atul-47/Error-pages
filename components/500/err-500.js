@@ -1,7 +1,15 @@
-class Err500 extends HTMLElement {
-  connectedCallback() {
-    const homeHref = this.getAttribute('home-href') || '/';
-    const shadow = this.attachShadow({ mode: 'open' });
+import { BaseError } from '../base-error.js';
+
+class Err500 extends BaseError {
+  render() {
+    const { title, message, accent, homeHref, ctaText } = this.getProps({
+      title: 'Something Broke on Our End',
+      message: 'One of our backend nodes encountered an unexpected fault. Try refreshing or head back home.',
+      accent: '#1f2937',
+      ctaText: 'Home'
+    });
+    
+    const shadow = this.shadowRoot || this.attachShadow({ mode: 'open' });
 
     shadow.innerHTML = `
       <style>
@@ -64,7 +72,7 @@ class Err500 extends HTMLElement {
         }
         .retry { background: #ef4444; color: #fff; }
         .retry:hover { background: #dc2626; }
-        .home { background: #1f2937; color: #f9fafb; border: 1px solid #374151; }
+        .home { background: ${accent}; color: #f9fafb; border: 1px solid #374151; }
       </style>
 
       <div class="wrapper">
@@ -74,11 +82,11 @@ class Err500 extends HTMLElement {
           <div class="blade"><span class="led"></span><span class="led"></span></div>
         </div>
         <div class="code">500 // INTERNAL SERVER ERROR</div>
-        <h1>Something Broke on Our End</h1>
-        <p>One of our backend nodes encountered an unexpected fault. Try refreshing or head back home.</p>
+        <h1>${title}</h1>
+        <p>${message}</p>
         <div class="actions">
           <button class="retry" id="retryBtn">Retry Request</button>
-          <a href="${homeHref}" class="home">Home</a>
+          <a href="${homeHref}" class="home">${ctaText}</a>
         </div>
       </div>
     `;
@@ -90,6 +98,8 @@ class Err500 extends HTMLElement {
         window.location.reload();
       }
     });
+
+    this.bindNavigation(shadow);
   }
 }
 customElements.define('err-500', Err500);

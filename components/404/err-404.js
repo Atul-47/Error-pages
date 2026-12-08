@@ -1,7 +1,15 @@
-class Err404 extends HTMLElement {
-  connectedCallback() {
-    const homeHref = this.getAttribute('home-href') || '/';
-    const shadow = this.attachShadow({ mode: 'open' });
+import { BaseError } from '../base-error.js';
+
+class Err404 extends BaseError {
+  render() {
+    const { title, message, accent, homeHref, ctaText } = this.getProps({
+      title: 'Lost in Deep Space',
+      message: 'The page you are looking for drifted out of orbit or never existed in this coordinate.',
+      accent: '#60a5fa',
+      ctaText: 'Beam Me Home'
+    });
+    
+    const shadow = this.shadowRoot || this.attachShadow({ mode: 'open' });
 
     shadow.innerHTML = `
       <style>
@@ -48,7 +56,7 @@ class Err404 extends HTMLElement {
           font-size: clamp(4.5rem, 12vw, 7rem);
           font-weight: 900;
           line-height: 1;
-          background: linear-gradient(135deg, #60a5fa, #a78bfa);
+          background: linear-gradient(135deg, ${accent}, #a78bfa);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           margin-bottom: 8px;
@@ -94,11 +102,13 @@ class Err404 extends HTMLElement {
         </svg>
 
         <div class="big-code">404</div>
-        <h1>Lost in Deep Space</h1>
-        <p>The page you are looking for drifted out of orbit or never existed in this coordinate.</p>
-        <a href="${homeHref}">Beam Me Home</a>
+        <h1>${title}</h1>
+        <p>${message}</p>
+        <a href="${homeHref}">${ctaText}</a>
       </div>
     `;
+
+    this.bindNavigation(shadow);
   }
 }
 customElements.define('err-404', Err404);

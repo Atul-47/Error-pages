@@ -1,7 +1,15 @@
-class Err400 extends HTMLElement {
-  connectedCallback() {
-    const homeHref = this.getAttribute('home-href') || '/';
-    const shadow = this.attachShadow({ mode: 'open' });
+import { BaseError } from '../base-error.js';
+
+class Err400 extends BaseError {
+  render() {
+    const { title, message, accent, homeHref, ctaText } = this.getProps({
+      title: 'Malformed syntax.',
+      message: 'The server could not understand the request due to invalid parameters or corrupted payload data.',
+      accent: '#ea580c',
+      ctaText: 'Return Home'
+    });
+    
+    const shadow = this.shadowRoot || this.attachShadow({ mode: 'open' });
 
     shadow.innerHTML = `
       <style>
@@ -28,7 +36,7 @@ class Err400 extends HTMLElement {
           font-weight: 700;
           letter-spacing: 0.08em;
           text-transform: uppercase;
-          color: #ea580c;
+          color: ${accent};
           margin-bottom: 12px;
         }
         h1 {
@@ -63,16 +71,17 @@ class Err400 extends HTMLElement {
 
       <div class="card">
         <span class="badge">HTTP 400 // Bad Request</span>
-        <h1>Malformed syntax.</h1>
-        <p>The server could not understand the request due to invalid parameters or corrupted payload data.</p>
+        <h1>${title}</h1>
+        <p>${message}</p>
         <div class="actions">
-          <a href="${homeHref}" class="primary">Return Home</a>
+          <a href="${homeHref}" class="primary">${ctaText}</a>
           <button class="secondary" id="backBtn">Go Back</button>
         </div>
       </div>
     `;
 
     shadow.getElementById('backBtn').addEventListener('click', () => history.back());
+    this.bindNavigation(shadow);
   }
 }
 customElements.define('err-400', Err400);

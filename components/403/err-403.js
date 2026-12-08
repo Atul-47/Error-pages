@@ -1,7 +1,15 @@
-class Err403 extends HTMLElement {
-  connectedCallback() {
-    const homeHref = this.getAttribute('home-href') || '/';
-    const shadow = this.attachShadow({ mode: 'open' });
+import { BaseError } from '../base-error.js';
+
+class Err403 extends BaseError {
+  render() {
+    const { title, message, accent, homeHref, ctaText } = this.getProps({
+      title: 'Clearance Level Insufficient',
+      message: 'You are authenticated, but your account does not have permission to access this sector.',
+      accent: '#f59e0b',
+      ctaText: 'Return to Safe Zone'
+    });
+    
+    const shadow = this.shadowRoot || this.attachShadow({ mode: 'open' });
 
     shadow.innerHTML = `
       <style>
@@ -73,11 +81,13 @@ class Err403 extends HTMLElement {
           </svg>
         </div>
         <div class="tag">403 FORBIDDEN</div>
-        <h1>Clearance Level Insufficient</h1>
-        <p>You are authenticated, but your account does not have permission to access this sector.</p>
-        <a href="${homeHref}" class="btn">Return to Safe Zone</a>
+        <h1>${title}</h1>
+        <p>${message}</p>
+        <a href="${homeHref}" class="btn">${ctaText}</a>
       </div>
     `;
+
+    this.bindNavigation(shadow);
   }
 }
 customElements.define('err-403', Err403);

@@ -1,7 +1,16 @@
-class Err404Physics extends HTMLElement {
-  connectedCallback() {
-    const homeHref = this.getAttribute('home-href') || '/';
-    const shadow = this.attachShadow({ mode: 'open' });
+import { BaseError } from '../base-error.js';
+
+class Err404Physics extends BaseError {
+  render() {
+    const { title, message, accent, homeHref, ctaText } = this.getProps({
+      title: 'Page Knocked Out of Place',
+      message: 'Looks like this page collapsed. Toss the blocks around or head back home.',
+      accent: '#38bdf8',
+      ctaText: 'Back to Home'
+    });
+
+    
+    const shadow = this.shadowRoot || this.attachShadow({ mode: 'open' });
 
     shadow.innerHTML = `
       <style>
@@ -62,7 +71,7 @@ class Err404Physics extends HTMLElement {
           transition: transform 0.15s;
         }
         a:hover, button:hover { transform: translateY(-2px); }
-        .home { background: #38bdf8; color: #0f172a; }
+        .home { background: ${accent}; color: #0f172a; }
         .gravity-btn {
           background: rgba(255, 255, 255, 0.1);
           color: #f8fafc;
@@ -73,19 +82,21 @@ class Err404Physics extends HTMLElement {
       <canvas id="world"></canvas>
       <div class="overlay">
         <span class="hint">DRAG & THROW THE BLOCKS</span>
-        <h1>Page Knocked Out of Place</h1>
-        <p>Looks like this page collapsed. Toss the blocks around or head back home.</p>
+        <h1>${title}</h1>
+        <p>${message}</p>
         <div class="actions">
-          <a href="${homeHref}" class="home">Back to Home</a>
+          <a href="${homeHref}" class="home">${ctaText}</a>
           <button class="gravity-btn" id="gravBtn">Toggle Zero-G</button>
         </div>
       </div>
     `;
 
+    this.bindNavigation(shadow);
     this.initPhysics(shadow);
   }
 
   initPhysics(shadow) {
+    if (this._cleanup) this._cleanup();
     const canvas = shadow.getElementById('world');
     const ctx = canvas.getContext('2d');
     const gravBtn = shadow.getElementById('gravBtn');
