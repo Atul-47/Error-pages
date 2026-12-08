@@ -2,10 +2,9 @@ import { BaseError } from '../base-error.js';
 
 class Err401 extends BaseError {
   render() {
-    const { title, message, accent, homeHref, ctaText } = this.getProps({
+    const { title, message, homeHref, ctaText } = this.getProps({
       title: 'Authentication Required.',
       message: 'Your session token is missing or has expired. Please sign in to verify your credentials.',
-      accent: '#38bdf8',
       ctaText: 'Sign In'
     });
     

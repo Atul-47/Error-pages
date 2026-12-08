@@ -2,10 +2,9 @@ import { BaseError } from '../base-error.js';
 
 class Err404Physics extends BaseError {
   render() {
-    const { title, message, accent, homeHref, ctaText } = this.getProps({
+    const { title, message, homeHref, ctaText } = this.getProps({
       title: 'Page Knocked Out of Place',
       message: 'Looks like this page collapsed. Toss the blocks around or head back home.',
-      accent: '#38bdf8',
       ctaText: 'Back to Home'
     });
 
@@ -71,7 +70,7 @@ class Err404Physics extends BaseError {
           transition: transform 0.15s;
         }
         a:hover, button:hover { transform: translateY(-2px); }
-        .home { background: ${accent}; color: #0f172a; }
+        .home { background: #38bdf8; color: #0f172a; }
         .gravity-btn {
           background: rgba(255, 255, 255, 0.1);
           color: #f8fafc;

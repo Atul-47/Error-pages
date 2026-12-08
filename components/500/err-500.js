@@ -2,10 +2,9 @@ import { BaseError } from '../base-error.js';
 
 class Err500 extends BaseError {
   render() {
-    const { title, message, accent, homeHref, ctaText } = this.getProps({
+    const { title, message, homeHref, ctaText } = this.getProps({
       title: 'Something Broke on Our End',
       message: 'One of our backend nodes encountered an unexpected fault. Try refreshing or head back home.',
-      accent: '#1f2937',
       ctaText: 'Home'
     });
     
@@ -72,7 +71,7 @@ class Err500 extends BaseError {
         }
         .retry { background: #ef4444; color: #fff; }
         .retry:hover { background: #dc2626; }
-        .home { background: ${accent}; color: #f9fafb; border: 1px solid #374151; }
+        .home { background: #1f2937; color: #f9fafb; border: 1px solid #374151; }
       </style>
 
       <div class="wrapper">

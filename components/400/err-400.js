@@ -2,10 +2,9 @@ import { BaseError } from '../base-error.js';
 
 class Err400 extends BaseError {
   render() {
-    const { title, message, accent, homeHref, ctaText } = this.getProps({
+    const { title, message, homeHref, ctaText } = this.getProps({
       title: 'Malformed syntax.',
       message: 'The server could not understand the request due to invalid parameters or corrupted payload data.',
-      accent: '#ea580c',
       ctaText: 'Return Home'
     });
     
@@ -36,7 +35,7 @@ class Err400 extends BaseError {
           font-weight: 700;
           letter-spacing: 0.08em;
           text-transform: uppercase;
-          color: ${accent};
+          color: #ea580c;
           margin-bottom: 12px;
         }
         h1 {

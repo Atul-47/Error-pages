@@ -2,10 +2,9 @@ import { BaseError } from '../base-error.js';
 
 class Err404 extends BaseError {
   render() {
-    const { title, message, accent, homeHref, ctaText } = this.getProps({
+    const { title, message, homeHref, ctaText } = this.getProps({
       title: 'Lost in Deep Space',
       message: 'The page you are looking for drifted out of orbit or never existed in this coordinate.',
-      accent: '#60a5fa',
       ctaText: 'Beam Me Home'
     });
     
@@ -56,7 +55,7 @@ class Err404 extends BaseError {
           font-size: clamp(4.5rem, 12vw, 7rem);
           font-weight: 900;
           line-height: 1;
-          background: linear-gradient(135deg, ${accent}, #a78bfa);
+          background: linear-gradient(135deg, #60a5fa, #a78bfa);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           margin-bottom: 8px;

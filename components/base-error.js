@@ -1,6 +1,6 @@
 export class BaseError extends HTMLElement {
   static get observedAttributes() {
-    return ['title', 'message', 'accent', 'home-href', 'cta-text'];
+    return ['title', 'message', 'home-href', 'cta-text'];
   }
 
   attributeChangedCallback(name, oldValue, newValue) {
@@ -17,7 +17,6 @@ export class BaseError extends HTMLElement {
     return {
       title: this.getAttribute('title') || defaults.title || 'Error',
       message: this.getAttribute('message') || defaults.message || 'Something went wrong.',
-      accent: this.getAttribute('accent') || defaults.accent || '#6366f1',
       homeHref: this.getAttribute('home-href') || defaults.homeHref || '/',
       ctaText: this.getAttribute('cta-text') || defaults.ctaText || 'Back to Home'
     };

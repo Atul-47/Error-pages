@@ -2,10 +2,9 @@ import { BaseError } from '../base-error.js';
 
 class Err403 extends BaseError {
   render() {
-    const { title, message, accent, homeHref, ctaText } = this.getProps({
+    const { title, message, homeHref, ctaText } = this.getProps({
       title: 'Clearance Level Insufficient',
       message: 'You are authenticated, but your account does not have permission to access this sector.',
-      accent: '#f59e0b',
       ctaText: 'Return to Safe Zone'
     });
     
